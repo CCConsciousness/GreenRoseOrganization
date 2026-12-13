@@ -1,0 +1,50 @@
+name: GRO-Core health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    paths:
+      - 'gro-core/apps.json'
+      - '.github/workflows/gro-health.yml'
+permissions:
+  contents: read
+jobs:
+  endpoints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate registry and probe public endpoints
+        shell: python
+        run: |
+          import json, urllib.request, urllib.parse, os
+          from concurrent.futures import ThreadPoolExecutor
+          with open('gro-core/apps.json') as f:
+              registry = json.load(f)
+          assert registry['schemaVersion'] == 1
+          apps = registry['applications']
+          assert len({a['id'] for a in apps}) == len(apps)
+          endpoints = [('headquarters', registry['headquarters'])] + [(a['id'], a['url']) for a in apps]
+          def probe(item):
+              name, url = item
+              try:
+                  if urllib.parse.urlsplit(url).scheme != 'https':
+                      raise ValueError('HTTPS required')
+                  req = urllib.request.Request(url, headers={'User-Agent':'GreenRoseHealth/1.0'})
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      status = response.status
+                      final = response.geturl()
+                      ok = 200 <= status < 300 and urllib.parse.urlsplit(final).scheme == 'https'
+                      return name, status, 'reachable' if ok else 'check required', ok
+              except Exception as exc:
+                  return name, '-', type(exc).__name__, False
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results = list(pool.map(probe, endpoints))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('## Public endpoint reachability\n\n| App | HTTP | Result |\n|---|---|---|\n')
+              for name, status, detail, ok in results:
+                  f.write(f'| {name} | {status} | {detail} |\n')
+              f.write('\nReachability does not establish correct page content or gameplay functionality.\n')
+          if not all(row[3] for row in results):
+              raise SystemExit('One or more endpoints require investigation')
