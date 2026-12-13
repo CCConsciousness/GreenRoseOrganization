@@ -1,0 +1,44 @@
+name: GRO Sentinel
+on:
+  push:
+    paths:
+      - 'gro-core/**'
+      - 'gro-lex/**'
+      - '.github/workflows/gro-sentinel.yml'
+  pull_request:
+    paths:
+      - 'gro-core/**'
+      - 'gro-lex/**'
+      - '.github/workflows/gro-sentinel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test planning gate
+        run: |
+          python3 -m compileall -q gro-core
+          python3 gro-core/automation_gate.py
+          python3 gro-core/admin-report.py
+      - name: Verify Nexus integration and safe defaults
+        run: |
+          python3 gro-core/nexus.py > /tmp/gro-nexus.json
+          python3 gro-core/nexus.py --platform github --action routine_code_maintenance > /tmp/gro-plan.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          snapshot = json.loads(Path('/tmp/gro-nexus.json').read_text())
+          plan = json.loads(Path('/tmp/gro-plan.json').read_text())
+          assert snapshot['endpoints'] > 0
+          assert snapshot['authorityRules'] > 0
+          assert snapshot['executionEnabled'] is False
+          assert snapshot['liveStatusVerified'] is False
+          assert plan['decision'].startswith('blocked:')
+          print('Nexus integration and safe defaults passed')
+          PY
+      - name: Validate navigation syntax
+        run: node --input-type=module --check < gro-core/navigation.js
