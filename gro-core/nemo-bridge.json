@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "provider": "CCConsciousness/GreenRoseOrganization",
+  "consumer": "CCConsciousness/NEO-Continuity-Core",
+  "capabilities": [
+    "snapshot",
+    "diagnostics",
+    "recommendations",
+    "verify_gate",
+    "verify_memory"
+  ],
+  "interface": {
+    "entrypoint": "gro-core/actuator.py",
+    "transport": "local subprocess in verified checkout",
+    "versioning": "pin reviewed commit before consumption"
+  },
+  "boundaries": {
+    "privateRecords": "never synchronize through public repositories",
+    "credentials": "never transfer",
+    "authority": "verify independently for each repository",
+    "execution": "local allowlisted operations only"
+  },
+  "integrationStatus": "provider contract only; consumer integration pending"
+}
