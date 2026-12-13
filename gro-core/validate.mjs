@@ -20,9 +20,19 @@ for (const app of registry.applications) {
   validateUrl(app.url);
   ids.add(app.id); urls.add(app.url);
 }
-for (const pattern of [/<a class="portal" href="([^"]+)"><h2>([^<]+)<\/h2>/g, /<a class="orb"[^>]*href="([^"]+)" aria-label="([^"]+)"/g]) {
-  const links = [...html.matchAll(pattern)];
-  assert.equal(links.length, registry.applications.length);
-  for (const app of registry.applications) assert.equal(links.filter(m => m[1] === app.url && m[2] === app.name).length, 1, 'Missing or duplicate portal: ' + app.id);
+function portalLinks(source, kind) {
+  return [...source.matchAll(/<a\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)<\/a\s*>/gi)].flatMap(([, raw, body]) => {
+    const attrs = new Map([...raw.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m => [m[1].toLowerCase(), m[2] ?? m[3]]));
+    if (!(attrs.get('class') || '').split(/\s+/).includes(kind)) return [];
+    return [[attrs.get('href'), kind === 'orb' ? attrs.get('aria-label') : body.match(/<h2\b[^>]*>([^<]+)<\/h2\s*>/i)?.[1].trim()]];
+  });
 }
+for (const kind of ['portal', 'orb']) {
+  const links = portalLinks(html, kind);
+  assert.equal(links.length, registry.applications.length);
+  for (const app of registry.applications) assert.equal(links.filter(m => m[0] === app.url && m[1] === app.name).length, 1, 'Missing or duplicate portal: ' + app.id);
+}
+assert.deepEqual(portalLinks("<a href='https://example.org/' aria-label='Example' class='extra orb'>X</a>", 'orb'), [['https://example.org/', 'Example']]);
+assert.deepEqual(portalLinks('<a href="https://example.org/" class="portal extra"><h2 id="title"> Example </h2></a>', 'portal'), [['https://example.org/', 'Example']]);
+assert.deepEqual(portalLinks('<a class="orbital" href="https://example.org/">X</a>', 'orb'), []);
 console.log('Registry and both portal sets validated: ' + ids.size + ' applications');
