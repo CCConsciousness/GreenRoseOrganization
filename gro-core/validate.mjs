@@ -17,6 +17,7 @@ for (const app of registry.applications) {
   assert.ok(!urls.has(app.url), 'Duplicate URL: ' + app.url);
   assert.ok(typeof app.name === 'string' && app.name.trim());
   assert.ok(typeof app.category === 'string' && app.category.trim());
+  assert.ok(app.orbital === undefined || typeof app.orbital === 'boolean', 'Invalid orbital flag: ' + app.id);
   validateUrl(app.url);
   ids.add(app.id); urls.add(app.url);
 }
@@ -29,8 +30,9 @@ function portalLinks(source, kind) {
 }
 for (const kind of ['portal', 'orb']) {
   const links = portalLinks(html, kind);
-  assert.equal(links.length, registry.applications.length);
-  for (const app of registry.applications) assert.equal(links.filter(m => m[0] === app.url && m[1] === app.name).length, 1, 'Missing or duplicate portal: ' + app.id);
+  const expected = registry.applications.filter(app => kind !== 'orb' || app.orbital !== false);
+  assert.equal(links.length, expected.length);
+  for (const app of expected) assert.equal(links.filter(m => m[0] === app.url && m[1] === app.name).length, 1, 'Missing or duplicate portal: ' + app.id);
 }
 assert.deepEqual(portalLinks("<a href='https://example.org/' aria-label='Example' class='extra orb'>X</a>", 'orb'), [['https://example.org/', 'Example']]);
 assert.deepEqual(portalLinks('<a href="https://example.org/" class="portal extra"><h2 id="title"> Example </h2></a>', 'portal'), [['https://example.org/', 'Example']]);
