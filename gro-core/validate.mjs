@@ -36,3 +36,13 @@ assert.deepEqual(portalLinks("<a href='https://example.org/' aria-label='Example
 assert.deepEqual(portalLinks('<a href="https://example.org/" class="portal extra"><h2 id="title"> Example </h2></a>', 'portal'), [['https://example.org/', 'Example']]);
 assert.deepEqual(portalLinks('<a class="orbital" href="https://example.org/">X</a>', 'orb'), []);
 console.log('Registry and both portal sets validated: ' + ids.size + ' applications');
+
+const jukebox = readFileSync(new URL('../cosmic-jukebox/index.html', import.meta.url), 'utf8');
+function hasLink(source, destinations) {
+  return [...source.matchAll(/<a\b[^>]*\shref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi)].some(m => destinations.includes(m[1] ?? m[2]));
+}
+assert.ok(hasLink(html, ['./cosmic-jukebox/', registry.headquarters + 'cosmic-jukebox/']), 'Missing headquarters link to jukebox');
+assert.ok(hasLink(jukebox, [registry.headquarters, '../']), 'Missing jukebox return link');
+assert.ok(!hasLink('<a href="./other/">Other</a>', ['./cosmic-jukebox/']));
+assert.ok(hasLink("<a class='portal' href='./cosmic-jukebox/'>Music</a>", ['./cosmic-jukebox/']));
+console.log('Jukebox reciprocal navigation validated');
