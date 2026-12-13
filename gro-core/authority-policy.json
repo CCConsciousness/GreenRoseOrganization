@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "defaultDecision": "deny",
+  "note": "Declarative policy only; does not grant credentials or enforce platform permissions.",
+  "rules": [
+    {
+      "platform": "github",
+      "action": "routine_code_maintenance",
+      "decision": "delegated",
+      "conditions": [
+        "owned repositories",
+        "reversible changes",
+        "test before deployment"
+      ]
+    },
+    {
+      "platform": "github",
+      "action": "repository_deletion",
+      "decision": "owner_approval"
+    },
+    {
+      "platform": "google_drive",
+      "action": "approved_resource_maintenance",
+      "decision": "delegated",
+      "conditions": [
+        "approved folders",
+        "preserve sharing boundaries"
+      ]
+    },
+    {
+      "platform": "gmail",
+      "action": "draft_correspondence",
+      "decision": "delegated"
+    },
+    {
+      "platform": "gmail",
+      "action": "send_correspondence",
+      "decision": "owner_approval"
+    },
+    {
+      "platform": "godaddy",
+      "action": "read_domain_metadata",
+      "decision": "delegated"
+    },
+    {
+      "platform": "godaddy",
+      "action": "edit_dns",
+      "decision": "capability_required",
+      "conditions": [
+        "authorized scoped connection",
+        "explicit change authorization",
+        "preserve mail and verification records"
+      ]
+    },
+    {
+      "platform": "all",
+      "action": "purchase_or_financial_commitment",
+      "decision": "owner_approval"
+    },
+    {
+      "platform": "all",
+      "action": "security_or_permission_change",
+      "decision": "owner_approval"
+    },
+    {
+      "platform": "all",
+      "action": "publish_private_data",
+      "decision": "deny"
+    }
+  ]
+}
