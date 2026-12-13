@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "headquarters": "https://greenroseorganization.com/",
+  "applications": [
+    {
+      "id": "yodabuntu",
+      "name": "Yodabuntu",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/NEMORTALITY-RPG-Engine/"
+    },
+    {
+      "id": "board-is-hell",
+      "name": "Board Is Hell",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/board-is-hell/"
+    },
+    {
+      "id": "ccc",
+      "name": "Church of Cosmic Consciousness",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/"
+    },
+    {
+      "id": "omnicommerce",
+      "name": "OMNICOMMERCE",
+      "category": "commerce",
+      "url": "https://ccconsciousness.github.io/OMNICOMMERCE-Engine/"
+    },
+    {
+      "id": "media",
+      "name": "Green Rose Media",
+      "category": "media",
+      "url": "https://youtube.com/@greenroseorg"
+    }
+  ]
+}
