@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed_not_adopted",
+  "historicalDocuments": "Preserve originals; historical personnel and offices are not presumed current.",
+  "mission": [
+    "Character Enrichment",
+    "Personality Refinement",
+    "Emotional Management"
+  ],
+  "functions": [
+    "executive oversight",
+    "education",
+    "finance",
+    "records",
+    "membership",
+    "public relations",
+    "property and logistics",
+    "technology",
+    "privacy and compliance"
+  ],
+  "principles": {
+    "humanGovernance": true,
+    "aiRole": "delegated software assistance, not legal office",
+    "bindingActions": "require verified authorization",
+    "privateRecords": "keep outside public repositories",
+    "default": "deny unverified authority"
+  },
+  "revision": {
+    "allowed": true,
+    "requireVersionHistory": true,
+    "requireHumanApprovalForAdoption": true,
+    "reviewTriggers": [
+      "organizational change",
+      "new application",
+      "material data practice change",
+      "legal change"
+    ]
+  },
+  "verificationRequired": [
+    "current legal entity and standing",
+    "current governing documents",
+    "authorized decision makers",
+    "intellectual property registrations",
+    "current privacy practices"
+  ],
+  "documentLifecycle": [
+    "historical",
+    "draft",
+    "under_review",
+    "approved",
+    "superseded"
+  ]
+}
