@@ -1,0 +1,12 @@
+name = "green-rose-admin"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[r2_buckets]]
+binding = "INTAKE"
+bucket_name = "green-rose-private-intake"
+
+# Configure ACCESS_ISSUER, ACCESS_AUD and ADMIN_SUB as environment secrets.
+# Attach a custom hostname protected by Cloudflare Access before use.
