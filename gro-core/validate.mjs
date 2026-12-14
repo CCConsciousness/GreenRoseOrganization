@@ -48,3 +48,13 @@ assert.ok(hasLink(jukebox, [registry.headquarters, '../']), 'Missing jukebox ret
 assert.ok(!hasLink('<a href="./other/">Other</a>', ['./cosmic-jukebox/']));
 assert.ok(hasLink("<a class='portal' href='./cosmic-jukebox/'>Music</a>", ['./cosmic-jukebox/']));
 console.log('Jukebox reciprocal navigation validated');
+
+// Exercise the actual headquarters matcher without a browser or network.
+const matcherSource = html.match(/const matches=(.*?)\;const panel=/)?.[1];
+assert.ok(matcherSource, 'Missing headquarters directory matcher');
+const matches = new Function('return (' + matcherSource + ')')();
+const cases = [["","",6],["","media",2],["  COSMIC jukebox ","media",1],["jukebox","gaming",0],["unfindable","",0],["","education",2]];
+for (const [query, category, count] of cases) {
+  assert.equal(registry.applications.filter(app => matches(app, '', query, category)).length, count, 'Directory filter: ' + query + '/' + category);
+}
+console.log('Directory search regression cases passed: ' + cases.length);
