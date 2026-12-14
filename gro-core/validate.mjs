@@ -58,3 +58,37 @@ for (const [query, category, count] of cases) {
   assert.equal(registry.applications.filter(app => matches(app, '', query, category)).length, count, 'Directory filter: ' + query + '/' + category);
 }
 console.log('Directory search regression cases passed: ' + cases.length);
+
+import { preferences, KEY } from './preferences.mjs';
+
+function testPreferences(preferences, KEY, check) {
+  const data = new Map();
+  let failWrite = false, failDelete = false;
+  const storage = {
+    getItem: key => data.get(key) ?? null,
+    setItem(key, value) { if (failWrite) throw Error('write'); data.set(key,value); },
+    removeItem(key) { if (failDelete) throw Error('delete'); data.delete(key); }
+  };
+  const prefs = preferences(storage);
+  check(prefs.snapshot().consent === false, 'default consent');
+  prefs.set({motion:'reduced'});
+  check(!data.has(KEY), 'no implicit persistence');
+  check(prefs.optIn().consent && data.has(KEY), 'opt-in');
+  check(preferences(storage).snapshot().preferences.motion === 'reduced', 'restore');
+  failDelete = true;
+  check(prefs.reset().storageError === 'reset-failed' && data.has(KEY), 'failed deletion reported');
+  failDelete = false;
+  check(prefs.reset().storageError === null && !data.has(KEY), 'deletion retry');
+  failWrite = true;
+  const failed = prefs.optIn();
+  check(!failed.consent && failed.storageError === 'save-failed', 'failed write reported');
+  failWrite = false;
+  check(prefs.optIn().consent && prefs.snapshot().storageError === null, 'write retry');
+  prefs.set({motion:'invalid'});
+  check(prefs.snapshot().preferences.motion === 'system', 'invalid value normalized');
+  data.set(KEY, '{invalid');
+  check(!preferences(storage).snapshot().consent, 'corrupt data ignored');
+}
+
+testPreferences(preferences, KEY, (value, message) => assert.ok(value, message));
+console.log('Local preferences regression cases passed');
