@@ -1,0 +1,38 @@
+name: Comptroller Infrastructure Check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/comptroller-capability-check.yml'
+permissions: {}
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only capability inventory
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CF_TOKEN"
+          base=https://api.cloudflare.com/client/v4
+          zone=$(curl -fsS --max-time 20 -H "Authorization: Bearer $CF_TOKEN" "$base/zones?name=greenroseorganization.com")
+          account=$(jq -er '.result[0].account.id' <<< "$zone")
+          zid=$(jq -er '.result[0].id' <<< "$zone")
+          probe() {
+            local label="$1" path="$2" response
+            if response=$(curl -sS --max-time 20 -H "Authorization: Bearer $CF_TOKEN" "$base/$path") && jq -e '.success == true' <<< "$response" >/dev/null 2>&1; then
+              echo "$label: read access verified"
+            else
+              echo "$label: read access not verified"
+            fi
+          }
+          probe DNS "zones/$zid/dns_records?per_page=1"
+          probe Workers "accounts/$account/workers/scripts"
+          probe Pages "accounts/$account/pages/projects"
+          probe R2 "accounts/$account/r2/buckets"
+          probe D1 "accounts/$account/d1/database"
+          probe Access "accounts/$account/access/apps"
+          echo 'Write and deployment permissions remain unverified. No resources changed.'
