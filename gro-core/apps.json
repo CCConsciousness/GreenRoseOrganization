@@ -31,6 +31,13 @@
       "name": "Green Rose Media",
       "category": "media",
       "url": "https://youtube.com/@greenroseorg"
+    },
+    {
+      "id": "cosmic-jukebox",
+      "name": "Green Rose Eternal Cosmic Jukebox",
+      "category": "media",
+      "url": "https://greenroseorganization.com/cosmic-jukebox/",
+      "orbital": false
     }
   ]
 }
