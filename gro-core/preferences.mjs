@@ -5,14 +5,14 @@ export function normalize(value) {
   return {motion: ['system','reduced'].includes(value?.motion) ? value.motion : defaults.motion};
 }
 export function preferences(storage) {
-  let state = {...defaults}, consent = false;
+  let state = {...defaults}, consent = false, storageError = null;
   try {
     const raw = JSON.parse(storage.getItem(KEY));
     if (raw?.version === 1 && raw.consent === true) {
       state = normalize(raw.preferences); consent = true;
     }
   } catch {}
-  const snapshot = () => ({consent, preferences:{...state}});
+  const snapshot = () => ({consent, preferences:{...state}, storageError});
   return {
     snapshot,
     set(value) {
@@ -23,12 +23,13 @@ export function preferences(storage) {
     optIn() { consent = true; persist(); return snapshot(); },
     reset() {
       consent = false; state = {...defaults};
-      storage.removeItem(KEY);
+      try { storage.removeItem(KEY); storageError = null; }
+      catch { storageError = 'reset-failed'; }
       return snapshot();
     }
   };
   function persist() {
-    try { storage.setItem(KEY, JSON.stringify({version:1,consent:true,preferences:state})); }
-    catch { consent = false; }
+    try { storage.setItem(KEY, JSON.stringify({version:1,consent:true,preferences:state})); storageError = null; }
+    catch { consent = false; storageError = 'save-failed'; }
   }
 }
