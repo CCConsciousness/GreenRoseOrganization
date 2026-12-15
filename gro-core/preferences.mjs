@@ -11,7 +11,7 @@ export function preferences(storage) {
     if (raw?.version === 1 && raw.consent === true) {
       state = normalize(raw.preferences); consent = true;
     }
-  } catch {}
+  } catch { storageError = 'read-failed'; }
   const snapshot = () => ({consent, preferences:{...state}, storageError});
   return {
     snapshot,
