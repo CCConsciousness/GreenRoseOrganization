@@ -48,3 +48,5 @@ jobs:
         run: node --input-type=module --check < gro-core/navigation.js
       - name: Validate canonical registry and headquarters portals
         run: node gro-core/validate.mjs
+      - name: Test local preferences and consent
+        run: node --test gro-core/preferences.test.mjs
