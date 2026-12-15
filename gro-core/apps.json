@@ -3,6 +3,13 @@
   "headquarters": "https://greenroseorganization.com/",
   "applications": [
     {
+      "id": "cosmic-poetry-slam",
+      "name": "Cosmic Poetry Slam",
+      "category": "media",
+      "url": "https://greenroseorganization.com/cosmic-poetry-slam/",
+      "orbital": false
+    },
+    {
       "id": "yodabuntu",
       "name": "Yodabuntu",
       "category": "gaming",
