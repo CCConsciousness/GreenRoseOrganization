@@ -12,20 +12,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract only approved image filenames
+      - name: Extract approved poetry banner images
         run: |
           python - <<'PY'
           import zipfile, pathlib
           root=pathlib.Path('cosmic-poetry-slam')
-          names=['please-i-pray.jpg','beauty-blinds-bright.jpg','amber_poem.jpg']
+          names=[
+              'please-i-pray.jpg',
+              'beauty-blinds-bright.jpg',
+              'amber_poem.jpg',
+              '7_11_7_hi_res.jpg',
+              'I_know_I_know_hi_res.jpg',
+              'UniversalLove_Ultra_Hi_Re.bmp',
+              'as_time_passes_by_hi_res.jpg',
+              'dearest_god_hi_res.jpg',
+              'great_rememberance_hi_res.jpg',
+              'great_rememberance_hi_res2.jpg',
+              'if_i_were_hi_res.jpg',
+              'kaleidoscope_of_creation_hi_res.jpg',
+              'one_life_one_love_hi_res.jpg',
+              'sources_synch_hi_res.jpg',
+          ]
           with zipfile.ZipFile(root/'cosmic-poetry-slam.zip') as z:
               out=root/'banners'
               out.mkdir(exist_ok=True)
               for name in names:
-                  matches=[i for i in z.infolist() if pathlib.PurePosixPath(i.filename).name.lower()==name]
-                  assert len(matches)==1 and matches[0].file_size<10000000, name
+                  matches=[i for i in z.infolist() if pathlib.PurePosixPath(i.filename).name.lower()==name.lower()]
+                  assert len(matches)==1 and matches[0].file_size<20000000, name
                   data=z.read(matches[0])
-                  assert data.startswith(bytes.fromhex('ffd8ff')), name
+                  if name.lower().endswith('.bmp'):
+                      assert data.startswith(b'BM'), name
+                  else:
+                      assert data.startswith(bytes.fromhex('ffd8ff')), name
                   (out/name).write_bytes(data)
           PY
       - name: Commit extracted artwork
