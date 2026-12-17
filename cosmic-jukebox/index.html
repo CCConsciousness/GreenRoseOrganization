@@ -48,7 +48,7 @@ main>p{flex:none;margin:0 0 4px;font-size:12px}
  let current=null;
  function selectTrack(track){
    const url=new URL(track.href);
-   const match=url.pathname.match(/^\\/file\\/d\\/([A-Za-z0-9_-]+)\\/view$/);
+   const match=url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/view$/);
    if(url.origin!=='https://drive.google.com'||!match)return;
    tracks.forEach(item=>item.removeAttribute('aria-current'));
    track.setAttribute('aria-current','true');
