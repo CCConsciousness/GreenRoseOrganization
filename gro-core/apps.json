@@ -7,19 +7,22 @@
       "name": "Cosmic Poetry Slam",
       "category": "media",
       "url": "https://greenroseorganization.com/cosmic-poetry-slam/",
-      "orbital": false
+      "orbital": false,
+      "directory": false
     },
     {
       "id": "yodabuntu",
       "name": "Yodabuntu",
       "category": "gaming",
-      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=yodabuntu"
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=yodabuntu",
+      "orbitalLabel": "Play Yodabuntu (free membership required)"
     },
     {
       "id": "board-is-hell",
       "name": "Board Is Hell",
       "category": "education",
-      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/board-is-hell/"
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/board-is-hell/",
+      "orbital": false
     },
     {
       "id": "ccc",
@@ -45,6 +48,21 @@
       "category": "media",
       "url": "https://greenroseorganization.com/cosmic-jukebox/",
       "orbital": false
+    },
+    {
+      "id": "young-masters",
+      "name": "Young Masters board games",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/",
+      "directory": false
+    },
+    {
+      "id": "rabbit-hole",
+      "name": "Featured Conspiracy Theorists",
+      "category": "media",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=rabbit-hole#rabbit-hole",
+      "orbital": false,
+      "directory": false
     }
   ]
 }
