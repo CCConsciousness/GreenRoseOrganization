@@ -104,3 +104,6 @@ function testPreferences(preferences, KEY, check) {
 
 testPreferences(preferences, KEY, (value, message) => assert.ok(value, message));
 console.log('Local preferences regression cases passed');
+
+import { verifyLocal as verifyMultiverseAtlas } from './multiverse.mjs';
+verifyMultiverseAtlas();
