@@ -8,53 +8,186 @@
       "category": "media",
       "url": "https://greenroseorganization.com/cosmic-poetry-slam/",
       "orbital": false,
-      "directory": false
+      "directory": false,
+      "atlas": {
+        "name": "Cosmic Poetry Slam",
+        "group": "Media & creative arts",
+        "access": "member",
+        "destination": "https://greenroseorganization.com/cosmic-poetry-slam/",
+        "summary": "Share original poetry and explore the creative community.",
+        "source": {
+          "repo": "CCConsciousness/GreenRoseOrganization",
+          "path": "cosmic-poetry-slam/index.html"
+        },
+        "related": [
+          "cosmic-jukebox",
+          "ccc",
+          "media"
+        ]
+      }
     },
     {
       "id": "yodabuntu",
       "name": "Yodabuntu",
       "category": "gaming",
       "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=yodabuntu",
-      "orbitalLabel": "Play Yodabuntu (free membership required)"
+      "orbitalLabel": "Play Yodabuntu (free membership required)",
+      "atlas": {
+        "name": "Yodabuntu",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/NEMORTALITY-RPG-Engine/",
+        "summary": "The Wisdom World RPG: a personal journey through choices, relationships and discernment.",
+        "source": {
+          "repo": "CCConsciousness/NEMORTALITY-RPG-Engine",
+          "path": "index.html"
+        },
+        "related": [
+          "board-is-hell",
+          "rabbit-hole",
+          "ccc-library"
+        ]
+      }
     },
     {
       "id": "board-is-hell",
       "name": "Board Is Hell",
       "category": "education",
       "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/board-is-hell/",
-      "orbital": false
+      "orbital": false,
+      "atlas": {
+        "name": "Board Is Hell / Hell on Earth",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/board-is-hell/",
+        "summary": "Explore the symbolic Earth, institutions and social questions, then discover the inner worlds.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "board-is-hell/index.html"
+        },
+        "related": [
+          "yodabuntu",
+          "vital-plane",
+          "young-masters",
+          "rabbit-hole"
+        ]
+      }
     },
     {
       "id": "ccc",
       "name": "Church of Cosmic Consciousness",
       "category": "education",
-      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/"
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/",
+      "atlas": {
+        "name": "Church of Cosmic Consciousness",
+        "group": "Community & services",
+        "access": "public",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/",
+        "summary": "The Digital Mystery School’s public introduction, philosophy and membership entrance.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc-library",
+          "ccc-school",
+          "ccc-meditation",
+          "ccc-broadcast",
+          "philosophers-stone",
+          "stone-reader"
+        ]
+      }
     },
     {
       "id": "omnicommerce",
       "name": "OMNICOMMERCE",
       "category": "commerce",
-      "url": "https://ccconsciousness.github.io/OMNICOMMERCE-Engine/"
+      "url": "https://ccconsciousness.github.io/OMNICOMMERCE-Engine/",
+      "atlas": {
+        "name": "OMNICOMMERCE",
+        "group": "Community & services",
+        "access": "public",
+        "destination": "https://ccconsciousness.github.io/OMNICOMMERCE-Engine/",
+        "summary": "Explore the Green Rose digital storefront engine development demo.",
+        "source": {
+          "repo": "CCConsciousness/OMNICOMMERCE-Engine",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc",
+          "cosmic-poetry-slam",
+          "media"
+        ]
+      }
     },
     {
       "id": "media",
       "name": "Green Rose Media",
       "category": "media",
-      "url": "https://youtube.com/@greenroseorg"
+      "url": "https://youtube.com/@greenroseorg",
+      "atlas": {
+        "name": "Green Rose Media",
+        "group": "Media & creative arts",
+        "access": "public",
+        "destination": "https://youtube.com/@greenroseorg",
+        "summary": "Public Green Rose videos and educational media on YouTube.",
+        "source": null,
+        "related": [
+          "cosmic-jukebox",
+          "cosmic-poetry-slam",
+          "ccc"
+        ]
+      }
     },
     {
       "id": "cosmic-jukebox",
       "name": "Green Rose Eternal Cosmic Jukebox",
       "category": "media",
       "url": "https://greenroseorganization.com/cosmic-jukebox/",
-      "orbital": false
+      "orbital": false,
+      "atlas": {
+        "name": "Green Rose Eternal Cosmic Jukebox",
+        "group": "Media & creative arts",
+        "access": "member",
+        "destination": "https://greenroseorganization.com/cosmic-jukebox/",
+        "summary": "Discover music, lectures, meditations and the Green Rose media directory.",
+        "source": {
+          "repo": "CCConsciousness/GreenRoseOrganization",
+          "path": "cosmic-jukebox/index.html"
+        },
+        "related": [
+          "young-jukebox",
+          "acoustic-praxis",
+          "cosmic-poetry-slam",
+          "rabbit-hole"
+        ]
+      }
     },
     {
       "id": "young-masters",
       "name": "Young Masters board games",
       "category": "gaming",
       "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/",
-      "directory": false
+      "directory": false,
+      "atlas": {
+        "name": "Young Masters board games",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/",
+        "summary": "Discover games and age-appropriate activities that practice reflection and independent judgment.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "young-masters/index.html"
+        },
+        "related": [
+          "anton",
+          "opus",
+          "koanicals",
+          "young-jukebox",
+          "board-is-hell",
+          "philosophers-stone"
+        ]
+      }
     },
     {
       "id": "rabbit-hole",
@@ -62,7 +195,428 @@
       "category": "media",
       "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=rabbit-hole#rabbit-hole",
       "orbital": false,
-      "directory": false
+      "directory": false,
+      "atlas": {
+        "name": "Featured Conspiracy Theorists · The Rabbit Hole",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=rabbit-hole#rabbit-hole",
+        "summary": "Optional research archive for older readers and adult facilitators: compare sources and test contested claims.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "academy.html"
+        },
+        "related": [
+          "yodabuntu",
+          "board-is-hell",
+          "vital-plane",
+          "philosophers-stone",
+          "ccc-library",
+          "cosmic-jukebox"
+        ]
+      }
+    },
+    {
+      "id": "vital-plane",
+      "name": "The Vital Plane",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/vital-plane/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "The Vital Plane",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/vital-plane/",
+        "summary": "Explore symbolic gateways and cultural interpretations through the Social Satellite.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "vital-plane/index.html"
+        },
+        "related": [
+          "board-is-hell",
+          "astral-plane",
+          "philosophers-stone",
+          "rabbit-hole"
+        ]
+      }
+    },
+    {
+      "id": "astral-plane",
+      "name": "The Astral Plane",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/astral-plane/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "The Astral Plane",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/astral-plane/",
+        "summary": "The theatre of cosmic imagination: three symbolic gateways, presently an animated prototype.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "astral-plane/index.html"
+        },
+        "related": [
+          "vital-plane",
+          "philosophers-stone",
+          "ccc-meditation"
+        ]
+      }
+    },
+    {
+      "id": "anton",
+      "name": "Anton the Majestic Ant",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/anton/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Anton the Majestic Ant",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/anton/",
+        "summary": "Practice character, compassion and moral decision-making in Anton’s adventures.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "anton/index.html"
+        },
+        "related": [
+          "young-masters",
+          "opus",
+          "ccc-wisdom"
+        ]
+      }
+    },
+    {
+      "id": "opus",
+      "name": "Young Masters: The Opus Board",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/opus/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Young Masters: The Opus Board",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/opus/",
+        "summary": "Set personal goals, choose real-world quests and return with evidence of achievement.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "young-masters/opus/index.html"
+        },
+        "related": [
+          "young-masters",
+          "anton",
+          "ccc-journal"
+        ]
+      }
+    },
+    {
+      "id": "koanicals",
+      "name": "The Koanicals",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/koanicals/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "The Koanicals",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/koanicals/",
+        "summary": "An illustrated mystery story: observe details, question assumptions and explore interpretations.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "young-masters/koanicals/index.html"
+        },
+        "related": [
+          "young-masters",
+          "anton",
+          "philosophers-stone"
+        ]
+      }
+    },
+    {
+      "id": "philosophers-stone",
+      "name": "The Philosopher’s Stone",
+      "category": "gaming",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/philosophers-stone/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "The Philosopher’s Stone",
+        "group": "Games & worlds",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/philosophers-stone/",
+        "summary": "Explore alchemical symbolism, comparative philosophy, the Western Wing and the Eastern Branch.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "philosophers-stone/index.html"
+        },
+        "related": [
+          "ccc-library",
+          "vital-plane",
+          "astral-plane",
+          "rabbit-hole",
+          "stone-reader"
+        ]
+      }
+    },
+    {
+      "id": "young-jukebox",
+      "name": "Young Masters Cosmic Jukebox",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/cosmic-jukebox/",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Young Masters Cosmic Jukebox",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/cosmic-jukebox/",
+        "summary": "Music, mathematics and geometry in a contemplative learning setting.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "young-masters/cosmic-jukebox/index.html"
+        },
+        "related": [
+          "young-masters",
+          "acoustic-praxis",
+          "cosmic-jukebox"
+        ]
+      }
+    },
+    {
+      "id": "ccc-library",
+      "name": "CCC Sacred Library",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#library",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "CCC Sacred Library",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#library",
+        "summary": "Explore the Mystery School’s collection of spiritual, philosophical and educational books.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc",
+          "philosophers-stone",
+          "ccc-encyclopedia",
+          "rabbit-hole",
+          "stone-reader"
+        ]
+      }
+    },
+    {
+      "id": "ccc-school",
+      "name": "CCC Study Path",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#school",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "CCC Study Path",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#school",
+        "summary": "Follow the educational path with structured reflection and self-directed progress.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc",
+          "ccc-library",
+          "ccc-journal",
+          "ccc-wisdom"
+        ]
+      }
+    },
+    {
+      "id": "ccc-encyclopedia",
+      "name": "Cosmic Encyclopedia",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#encyclopedia",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Cosmic Encyclopedia",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#encyclopedia",
+        "summary": "Explore concepts, definitions and philosophical vocabulary.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc-library",
+          "ccc",
+          "philosophers-stone"
+        ]
+      }
+    },
+    {
+      "id": "ccc-wisdom",
+      "name": "Daily Wisdom",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#wisdom",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Daily Wisdom",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#wisdom",
+        "summary": "Explore the daily calendar of wisdom and put reflections into practice.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc",
+          "ccc-school",
+          "anton",
+          "ccc-journal"
+        ]
+      }
+    },
+    {
+      "id": "ccc-journal",
+      "name": "Study Journal",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#journal",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Study Journal",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#journal",
+        "summary": "Record private reflections using the existing study journal on your device.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc-school",
+          "ccc-wisdom",
+          "opus"
+        ]
+      }
+    },
+    {
+      "id": "ccc-meditation",
+      "name": "Cosmic Meditation Chamber",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#chamber",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Cosmic Meditation Chamber",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#chamber",
+        "summary": "Choose a contemplative practice and explore reflection without performance requirements.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc",
+          "acoustic-praxis",
+          "astral-plane"
+        ]
+      }
+    },
+    {
+      "id": "acoustic-praxis",
+      "name": "Acoustic Praxis",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/acoustic-praxis.html",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Acoustic Praxis",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/acoustic-praxis.html",
+        "summary": "Three original contemplative sound sessions with symbolic animated geometry.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "acoustic-praxis.html"
+        },
+        "related": [
+          "ccc-meditation",
+          "young-jukebox",
+          "cosmic-jukebox"
+        ]
+      }
+    },
+    {
+      "id": "ccc-broadcast",
+      "name": "CCC Broadcast Center",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#broadcast",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "CCC Broadcast Center",
+        "group": "Community & services",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/#broadcast",
+        "summary": "Read official announcements and member community updates.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "index.html"
+        },
+        "related": [
+          "ccc",
+          "ccc-school",
+          "cosmic-poetry-slam"
+        ]
+      }
+    },
+    {
+      "id": "stone-reader",
+      "name": "Philosopher’s Stone · Written & Spoken Chambers",
+      "category": "education",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/philosophers-stone.html?v=5",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Philosopher’s Stone · Written & Spoken Chambers",
+        "group": "Study & research",
+        "access": "member",
+        "destination": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/philosophers-stone.html?v=5",
+        "summary": "CCC’s separate comparative-philosophy reader and spoken-word research collection.",
+        "source": {
+          "repo": "CCConsciousness/Church-of-Cosmic-Consciousness",
+          "path": "philosophers-stone.html"
+        },
+        "related": [
+          "philosophers-stone",
+          "ccc-library",
+          "rabbit-hole"
+        ]
+      }
     }
-  ]
+  ],
+  "atlas": {
+    "version": 1,
+    "url": "https://greenroseorganization.com/atlas/",
+    "membership": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html",
+    "groups": [
+      "Games & worlds",
+      "Study & research",
+      "Media & creative arts",
+      "Community & services"
+    ]
+  }
 }
