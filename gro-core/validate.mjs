@@ -18,6 +18,8 @@ for (const app of registry.applications) {
   assert.ok(typeof app.name === 'string' && app.name.trim());
   assert.ok(typeof app.category === 'string' && app.category.trim());
   assert.ok(app.orbital === undefined || typeof app.orbital === 'boolean', 'Invalid orbital flag: ' + app.id);
+  assert.ok(app.directory === undefined || typeof app.directory === 'boolean', 'Invalid directory flag: ' + app.id);
+  assert.ok(app.orbitalLabel === undefined || (typeof app.orbitalLabel === 'string' && app.orbitalLabel.trim()), 'Invalid orbital label: ' + app.id);
   validateUrl(app.url);
   ids.add(app.id); urls.add(app.url);
 }
@@ -28,12 +30,22 @@ function portalLinks(source, kind) {
     return [[attrs.get('href'), kind === 'orb' ? attrs.get('aria-label') : body.match(/<h2\b[^>]*>([^<]+)<\/h2\s*>/i)?.[1].trim()]];
   });
 }
+const directory = html.match(/<section\b[^>]*class="grid"[^>]*aria-label="Explore our projects"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+assert.ok(directory, 'Missing headquarters directory');
 for (const kind of ['portal', 'orb']) {
-  const links = portalLinks(html, kind);
-  const expected = registry.applications.filter(app => kind !== 'orb' || app.orbital !== false);
+  const links = portalLinks(kind === 'portal' ? directory : html, kind);
+  const expected = registry.applications.filter(app => kind === 'orb' ? app.orbital !== false : app.directory !== false);
   assert.equal(links.length, expected.length);
-  for (const app of expected) assert.equal(links.filter(m => m[0] === app.url && m[1] === app.name).length, 1, 'Missing or duplicate portal: ' + app.id);
+  for (const app of expected) {
+    const label = kind === 'orb' ? app.orbitalLabel ?? app.name : app.name;
+    assert.equal(links.filter(m => m[0] === app.url && m[1] === label).length, 1, 'Missing or duplicate ' + kind + ': ' + app.id);
+  }
 }
+const fixedPoetry = registry.applications.find(app => app.id === 'cosmic-poetry-slam');
+assert.equal(portalLinks(html, 'portal').filter(([url]) => url === fixedPoetry.url).length, 1, 'Poetry Slam must have one fixed portal');
+const rabbit = registry.applications.find(app => app.id === 'rabbit-hole');
+const rabbitSection = html.match(/<section\b[^>]*id="featured-conspiracy-theorists"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+assert.ok(rabbitSection && rabbitSection.includes('href="' + rabbit.url + '"'), 'Missing Rabbit Hole membership entry');
 assert.deepEqual(portalLinks("<a href='https://example.org/' aria-label='Example' class='extra orb'>X</a>", 'orb'), [['https://example.org/', 'Example']]);
 assert.deepEqual(portalLinks('<a href="https://example.org/" class="portal extra"><h2 id="title"> Example </h2></a>', 'portal'), [['https://example.org/', 'Example']]);
 assert.deepEqual(portalLinks('<a class="orbital" href="https://example.org/">X</a>', 'orb'), []);
@@ -55,7 +67,7 @@ assert.ok(matcherSource, 'Missing headquarters directory matcher');
 const matches = new Function('return (' + matcherSource + ')')();
 const cases = [["","",6],["","media",2],["  COSMIC jukebox ","media",1],["jukebox","gaming",0],["unfindable","",0],["","education",2]];
 for (const [query, category, count] of cases) {
-  assert.equal(registry.applications.filter(app => matches(app, '', query, category)).length, count, 'Directory filter: ' + query + '/' + category);
+  assert.equal(registry.applications.filter(app => app.directory !== false && matches(app, '', query, category)).length, count, 'Directory filter: ' + query + '/' + category);
 }
 console.log('Directory search regression cases passed: ' + cases.length);
 
