@@ -1,0 +1,85 @@
+name: Multiverse Atlas contract
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gro-core/**'
+      - 'atlas/**'
+      - 'index.html'
+      - 'cosmic-jukebox/index.html'
+      - 'cosmic-poetry-slam/index.html'
+      - '.github/workflows/multiverse-atlas.yml'
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: multiverse-atlas-contract
+  cancel-in-progress: true
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out GreenRoseOrganization
+        uses: actions/checkout@v4
+        with:
+          path: GreenRoseOrganization
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /cosmic-jukebox/index.html
+            /cosmic-poetry-slam/index.html
+            /gro-core/apps.json
+            /gro-core/multiverse.mjs
+            /atlas/index.html
+      - name: Check out Church-of-Cosmic-Consciousness
+        uses: actions/checkout@v4
+        with:
+          repository: CCConsciousness/Church-of-Cosmic-Consciousness
+          ref: main
+          path: Church-of-Cosmic-Consciousness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /academy.html
+            /philosophers-stone.html
+            /philosophers-stone/index.html
+            /young-masters/index.html
+            /board-is-hell/index.html
+            /vital-plane/index.html
+            /astral-plane/index.html
+            /young-masters/opus/index.html
+            /young-masters/koanicals/index.html
+            /young-masters/cosmic-jukebox/index.html
+            /anton/index.html
+            /acoustic-praxis.html
+            /academy.js
+      - name: Check out NEMORTALITY-RPG-Engine
+        uses: actions/checkout@v4
+        with:
+          repository: CCConsciousness/NEMORTALITY-RPG-Engine
+          ref: main
+          path: NEMORTALITY-RPG-Engine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+      - name: Check out OMNICOMMERCE-Engine
+        uses: actions/checkout@v4
+        with:
+          repository: CCConsciousness/OMNICOMMERCE-Engine
+          ref: main
+          path: OMNICOMMERCE-Engine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify cross-repository source contract
+        run: node GreenRoseOrganization/gro-core/multiverse.mjs --cross-repo "$GITHUB_WORKSPACE"
