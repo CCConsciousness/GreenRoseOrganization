@@ -24,40 +24,33 @@
 <script>(()=>{const grid=document.querySelector('.grid[aria-label="Explore our projects"]');if(!grid)return;const cards=[...grid.querySelectorAll('a.portal')];fetch('./gro-core/apps.json').then(r=>{if(!r.ok)throw Error('registry');return r.json()}).then(registry=>{if(registry.schemaVersion!==1||!Array.isArray(registry.applications))return;const entries=cards.map(card=>({card,app:registry.applications.find(a=>a.url===card.getAttribute('href')),description:card.querySelector('p')?.textContent||''}));if(entries.some(e=>!e.app||typeof e.app.category!=='string'||typeof e.app.name!=='string'))return;const matches=(app,description,q,category)=>(!category||app.category===category)&&q.trim().toLowerCase().split(/\s+/).every(word=>[app.name,app.category,description].join(" ").toLowerCase().includes(word));const panel=document.createElement('section');panel.setAttribute('aria-label','Application filters');panel.style.cssText='display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 18px;padding:16px;background:#10271f;border-radius:12px';const search=document.createElement('input');search.type='search';search.id='gro-search';search.placeholder='Search applications';const category=document.createElement('select');category.id='gro-category';category.add(new Option('All categories',''));for(const c of [...new Set(entries.map(e=>e.app.category))].sort())category.add(new Option(c.charAt(0).toUpperCase()+c.slice(1),c));for(const [label,control] of [['Search applications',search],['Category',category]]){const wrapper=document.createElement('label');wrapper.htmlFor=control.id;wrapper.style.cssText='display:grid;gap:6px;flex:1 1 180px;min-width:0';wrapper.append(label,control);control.style.cssText='width:100%;padding:10px;font:inherit;color:#e8f4eb;background:#071510;border:1px solid #9bc9a9;border-radius:6px';panel.append(wrapper)}const status=document.createElement('p');status.setAttribute('role','status');status.style.cssText='flex-basis:100%;margin:0';panel.append(status);const style=document.createElement('style');style.textContent='a.portal[hidden]{display:none}';document.head.append(style);function update(){let count=0;for(const e of entries){const show=matches(e.app,e.description,search.value,category.value);e.card.hidden=!show;if(show)count++}status.textContent=count+' of '+entries.length+' applications'+(count?'':' — try another search or category')}search.addEventListener('input',update);category.addEventListener('change',update);grid.before(panel);update()}).catch(()=>{})})();</script>
 
 <script>
-(()=> {
+(()=>{
  const button=document.createElement('button');
  button.type='button';button.id='gro-awakening-control';
  button.style.cssText='position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:10000;background:#10271f;color:#e5ce92;border:1px solid #bfa76c;border-radius:24px;padding:10px 14px;cursor:pointer;font:inherit';
  document.body.append(button);
- let ctx,master,started=false,busy=false,muted=false;
- try{muted=localStorage.getItem('gro-awakening-muted')==='1'}catch{}
- function label(){button.textContent=busy?'♫ Loading…':started&&!muted?'♫ Mute':'♫ Play';button.setAttribute('aria-label',started&&!muted?'Mute Awakening soundtrack':'Play Awakening soundtrack');button.setAttribute('aria-pressed',String(started&&!muted));}
- async function start(){
- if(busy||started||muted)return;
- busy=true;label();
- try{
- const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Audio unavailable');
- ctx=ctx||new AC();await ctx.resume();if(ctx.state!=='running')throw Error('Playback blocked');
- const buffers=await Promise.all(['green-rose-awakening-intro.mp3','green-rose-awakening-loop.mp3'].map(async name=>{const response=await fetch('./'+name);if(!response.ok)throw Error('Audio unavailable');return ctx.decodeAudioData(await response.arrayBuffer())}));
- master=ctx.createGain();master.gain.value=muted?0:0.65;master.connect(ctx.destination);
- const intro=ctx.createBufferSource(),loop=ctx.createBufferSource(),a=ctx.createGain(),b=ctx.createGain();
- intro.buffer=buffers[0];loop.buffer=buffers[1];loop.loop=true;
- intro.connect(a).connect(master);loop.connect(b).connect(master);
- let seen=false;try{seen=sessionStorage.getItem('gro-awakening-heard')==='1'}catch{}
- const now=ctx.currentTime+0.1;
- if(seen){b.gain.value=1;loop.start(now)}else{
- const fade=Math.min(4,intro.buffer.duration/2),transition=now+intro.buffer.duration-fade;
- a.gain.setValueAtTime(1,now);a.gain.setValueAtTime(1,transition);a.gain.linearRampToValueAtTime(0,transition+fade);
- b.gain.setValueAtTime(0,now);b.gain.setValueAtTime(0,transition);b.gain.linearRampToValueAtTime(1,transition+fade);
- intro.start(now);loop.start(transition);intro.onended=()=>{try{sessionStorage.setItem('gro-awakening-heard','1')}catch{}};
- }started=true;
- }catch{if(ctx){try{await ctx.close()}catch{}ctx=null}}
- finally{busy=false;label()}
+ const intro=new Audio('./green-rose-awakening-intro.mp3'),loop=new Audio('./green-rose-awakening-loop.mp3');
+ intro.preload='metadata';loop.preload='metadata';loop.loop=true;intro.volume=0.75;loop.volume=0;
+ let seen=false,muted=false,active=false,starting=false,fading=false;
+ try{seen=sessionStorage.getItem('gro-awakening-heard')==='1';muted=localStorage.getItem('gro-awakening-muted')==='1'}catch{}
+ function label(msg){button.textContent=msg||(active&&!muted?'♫ Mute':'♫ Play');button.setAttribute('aria-label',button.textContent+' Awakening soundtrack')}
+ function remember(){seen=true;try{sessionStorage.setItem('gro-awakening-heard','1')}catch{}}
+ function start(){
+ if(starting||active||muted)return;
+ starting=true;label('♫ Loading…');
+ const track=seen?loop:intro;track.volume=0.75;track.muted=false;
+ track.play().then(()=>{active=true;label()}).catch(()=>{label('♫ Tap to retry')}).finally(()=>{starting=false});
  }
- button.addEventListener('click',async()=>{if(busy)return;if(started){muted=!muted;master.gain.setTargetAtTime(muted?0:0.65,ctx.currentTime,0.08);if(!muted)await ctx.resume().catch(()=>{});}else{muted=false;}try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}label();if(!started)await start()});
- label();
- if(!muted&&navigator.userActivation?.hasBeenActive)start();
- document.addEventListener('pointerdown',e=>{if(e.target!==button&&!muted&&!started)start()},{passive:true});
+ function transition(){
+ if(fading||seen)return;fading=true;loop.volume=0;loop.muted=muted;
+ loop.play().then(()=>{const t=performance.now();const fade=()=>{const p=Math.min(1,(performance.now()-t)/4000);intro.volume=0.75*(1-p);loop.volume=0.75*p;if(p<1&&!intro.ended)requestAnimationFrame(fade);else{intro.pause();loop.volume=0.75;remember()}};fade()}).catch(()=>{fading=false;if(intro.ended){remember();active=false;label('♫ Tap for music')}});
+ }
+ intro.addEventListener('timeupdate',()=>{if(Number.isFinite(intro.duration)&&intro.duration-intro.currentTime<=4)transition()});
+ intro.addEventListener('ended',()=>{if(!fading&&!seen)transition()});
+ for(const track of [intro,loop])track.addEventListener('error',()=>{active=false;starting=false;label('♫ Audio unavailable')});
+ button.addEventListener('click',()=>{if(active){muted=!muted;intro.muted=loop.muted=muted;label()}else{muted=false;start()}try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}});
+ document.addEventListener('click',e=>{if(e.target!==button&&!muted&&!active)start()});
+ label();if(!muted)start();
 })();
 </script>
 </body></html>
