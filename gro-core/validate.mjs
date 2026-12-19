@@ -27,7 +27,7 @@ function portalLinks(source, kind) {
   return [...source.matchAll(/<a\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)<\/a\s*>/gi)].flatMap(([, raw, body]) => {
     const attrs = new Map([...raw.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m => [m[1].toLowerCase(), m[2] ?? m[3]]));
     if (!(attrs.get('class') || '').split(/\s+/).includes(kind)) return [];
-    return [[attrs.get('href'), kind === 'orb' ? attrs.get('aria-label') : body.match(/<h2\b[^>]*>([^<]+)<\/h2\s*>/i)?.[1].trim()]];
+    return [[attrs.get('href')?.replaceAll('&amp;', '&'), kind === 'orb' ? attrs.get('aria-label') : body.match(/<h2\b[^>]*>([^<]+)<\/h2\s*>/i)?.[1].trim()]];
   });
 }
 const directory = html.match(/<section\b[^>]*class="grid"[^>]*aria-label="Explore our projects"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
@@ -53,13 +53,22 @@ console.log('Registry and both portal sets validated: ' + ids.size + ' applicati
 
 const jukebox = readFileSync(new URL('../cosmic-jukebox/index.html', import.meta.url), 'utf8');
 function hasLink(source, destinations) {
-  return [...source.matchAll(/<a\b[^>]*\shref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi)].some(m => destinations.includes(m[1] ?? m[2]));
+  return [...source.matchAll(/<a\b[^>]*\shref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi)].some(m => destinations.includes((m[1] ?? m[2]).replaceAll('&amp;', '&')));
 }
-assert.ok(hasLink(html, ['./cosmic-jukebox/', registry.headquarters + 'cosmic-jukebox/']), 'Missing headquarters link to jukebox');
+assert.ok(hasLink(html, [registry.applications.find(app => app.id === 'cosmic-jukebox').url]), 'Missing headquarters link to jukebox');
 assert.ok(hasLink(jukebox, [registry.headquarters, '../']), 'Missing jukebox return link');
 assert.ok(!hasLink('<a href="./other/">Other</a>', ['./cosmic-jukebox/']));
 assert.ok(hasLink("<a class='portal' href='./cosmic-jukebox/'>Music</a>", ['./cosmic-jukebox/']));
 console.log('Jukebox reciprocal navigation validated');
+for (const id of ["young-masters","board-is-hell","cosmic-jukebox","cosmic-poetry-slam"]) {
+  const app = registry.applications.find(a => a.id === id);
+  assert.equal(app.url, registry.atlas.membership + '?entry=multiverse&world=' + id + '#multiverse-launchpad');
+  assert.ok(hasLink(html, [app.url]), 'Missing Sanctuary entry: ' + id);
+  assert.ok(!hasLink(html, [app.atlas.destination, ...(id === 'cosmic-jukebox' ? ['./cosmic-jukebox/'] : [])]), 'Direct headquarters bypass: ' + id);
+}
+const cccYoutube = registry.applications.find(a => a.id === 'ccc-youtube');
+assert.ok(cccYoutube && cccYoutube.atlas.access === 'public' && hasLink(html, [cccYoutube.url]));
+console.log('Shared Sanctuary entry and public CCC media links validated');
 
 // Exercise the actual headquarters matcher without a browser or network.
 const matcherSource = html.match(/const matches=(.*?)\;const panel=/)?.[1];

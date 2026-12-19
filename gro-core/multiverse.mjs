@@ -37,7 +37,7 @@ export function validateRegistry(reg) {
     if(t.source) {
       assert.ok(repos.has(t.source.repo), 'Unknown source repository');
       assert.match(t.source.path,/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.html$/);
-    } else assert.ok(a.id === 'media' && t.access === 'public', 'Unverified source: '+a.id);
+    } else assert.ok((a.id === 'media' || (a.id === 'ccc-youtube' && t.destination === 'https://youtube.com/@churchofcosmicconsciousness')) && t.access === 'public', 'Unverified source: '+a.id);
   }
   // Require a single connected graph, even where relationships are intentionally directed.
   const seen = new Set([reg.applications[0].id]), queue = [...seen];
