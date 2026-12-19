@@ -28,7 +28,7 @@
  const button=document.createElement('button');
  button.type='button';button.id='gro-awakening-control';
  button.style.cssText='position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:10000;background:#10271f;color:#e5ce92;border:1px solid #bfa76c;border-radius:24px;padding:10px 14px;cursor:pointer;font:inherit';
- document.body.append(button);
+ // Sound is controlled by the central seal; no separate button is rendered.
  const intro=new Audio('./green-rose-awakening-intro.mp3'),loop=new Audio('./green-rose-awakening-loop.mp3');
  intro.preload='auto';loop.preload='auto';loop.loop=true;intro.volume=0.75;loop.volume=0;
  let seen=false,muted=false,active=false,starting=false,fading=false;
@@ -49,13 +49,13 @@
  intro.addEventListener('ended',()=>{if(!fading&&!seen)transition()});
  for(const track of [intro,loop])track.addEventListener('error',()=>{active=false;starting=false;label('♫ Audio unavailable')});
  button.addEventListener('click',()=>{if(active){muted=!muted;intro.muted=loop.muted=muted;label()}else{muted=false;start(true)}try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}});
- function unlock(e){if(e.isTrusted&&e.target!==button&&!muted&&!active)start(true)}
+ function unlock(e){if(e.isTrusted&&e.target!==button&&!e.target?.closest?.('img.rose')&&!muted&&!active)start(true)}
  for(const event of ['click','pointerdown','pointerup','touchend','keydown','submit'])document.addEventListener(event,unlock,{capture:true,passive:true});
  window.addEventListener('pageshow',()=>{if(!muted&&!active)start()});
  const seal=document.querySelector('img.rose');
  if(seal){
- seal.style.cursor='pointer';seal.tabIndex=0;seal.setAttribute('role','button');seal.setAttribute('aria-label','Activate Green Rose soundtrack');seal.title='Tap the Green Rose to awaken the soundtrack';
- const awaken=()=>{muted=false;try{localStorage.setItem('gro-awakening-muted','0')}catch{}if(active){intro.muted=loop.muted=false;label()}else start(true)};
+ seal.style.cursor='pointer';seal.tabIndex=0;seal.setAttribute('role','button');seal.setAttribute('aria-label','Toggle Green Rose soundtrack');seal.title='Tap the Green Rose to play or mute the soundtrack';
+ const awaken=()=>{muted=active?!muted:false;try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}if(active){intro.muted=loop.muted=muted;label()}else start(true)};
  seal.addEventListener('click',awaken);
  seal.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();awaken()}});
  }
