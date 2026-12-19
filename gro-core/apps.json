@@ -6,7 +6,7 @@
       "id": "cosmic-poetry-slam",
       "name": "Cosmic Poetry Slam",
       "category": "media",
-      "url": "https://greenroseorganization.com/cosmic-poetry-slam/",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=multiverse&world=cosmic-poetry-slam#multiverse-launchpad",
       "orbital": false,
       "directory": false,
       "atlas": {
@@ -53,7 +53,7 @@
       "id": "board-is-hell",
       "name": "Board Is Hell",
       "category": "education",
-      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/board-is-hell/",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=multiverse&world=board-is-hell#multiverse-launchpad",
       "orbital": false,
       "atlas": {
         "name": "Board Is Hell / Hell on Earth",
@@ -94,7 +94,8 @@
           "ccc-meditation",
           "ccc-broadcast",
           "philosophers-stone",
-          "stone-reader"
+          "stone-reader",
+          "ccc-youtube"
         ]
       }
     },
@@ -135,7 +136,29 @@
         "related": [
           "cosmic-jukebox",
           "cosmic-poetry-slam",
-          "ccc"
+          "ccc",
+          "ccc-youtube"
+        ]
+      }
+    },
+    {
+      "id": "ccc-youtube",
+      "name": "Church of Cosmic Consciousness YouTube",
+      "category": "media",
+      "url": "https://youtube.com/@churchofcosmicconsciousness",
+      "orbital": false,
+      "directory": false,
+      "atlas": {
+        "name": "Church of Cosmic Consciousness YouTube",
+        "group": "Media & creative arts",
+        "access": "public",
+        "destination": "https://youtube.com/@churchofcosmicconsciousness",
+        "summary": "Watch the official Church of Cosmic Consciousness channel for philosophical and spiritual education.",
+        "source": null,
+        "related": [
+          "ccc",
+          "media",
+          "ccc-broadcast"
         ]
       }
     },
@@ -143,7 +166,7 @@
       "id": "cosmic-jukebox",
       "name": "Green Rose Eternal Cosmic Jukebox",
       "category": "media",
-      "url": "https://greenroseorganization.com/cosmic-jukebox/",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=multiverse&world=cosmic-jukebox#multiverse-launchpad",
       "orbital": false,
       "atlas": {
         "name": "Green Rose Eternal Cosmic Jukebox",
@@ -167,7 +190,7 @@
       "id": "young-masters",
       "name": "Young Masters board games",
       "category": "gaming",
-      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/young-masters/",
+      "url": "https://ccconsciousness.github.io/Church-of-Cosmic-Consciousness/academy.html?entry=multiverse&world=young-masters#multiverse-launchpad",
       "directory": false,
       "atlas": {
         "name": "Young Masters board games",
@@ -579,7 +602,8 @@
         "related": [
           "ccc",
           "ccc-school",
-          "cosmic-poetry-slam"
+          "cosmic-poetry-slam",
+          "ccc-youtube"
         ]
       }
     },
