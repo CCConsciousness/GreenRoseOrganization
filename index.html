@@ -52,6 +52,13 @@
  function unlock(e){if(e.isTrusted&&e.target!==button&&!muted&&!active)start(true)}
  for(const event of ['click','pointerdown','pointerup','touchend','keydown','submit'])document.addEventListener(event,unlock,{capture:true,passive:true});
  window.addEventListener('pageshow',()=>{if(!muted&&!active)start()});
+ const seal=document.querySelector('img.rose');
+ if(seal){
+ seal.style.cursor='pointer';seal.tabIndex=0;seal.setAttribute('role','button');seal.setAttribute('aria-label','Activate Green Rose soundtrack');seal.title='Tap the Green Rose to awaken the soundtrack';
+ const awaken=()=>{muted=false;try{localStorage.setItem('gro-awakening-muted','0')}catch{}if(active){intro.muted=loop.muted=false;label()}else start(true)};
+ seal.addEventListener('click',awaken);
+ seal.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();awaken()}});
+ }
  label();if(!muted)start();
 })();
 </script>
