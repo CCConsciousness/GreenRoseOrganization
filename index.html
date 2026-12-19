@@ -33,13 +33,13 @@
  intro.preload='metadata';loop.preload='metadata';loop.loop=true;intro.volume=0.75;loop.volume=0;
  let seen=false,muted=false,active=false,starting=false,fading=false;
  try{seen=sessionStorage.getItem('gro-awakening-heard')==='1';muted=localStorage.getItem('gro-awakening-muted')==='1'}catch{}
- function label(msg){button.textContent=msg||(active&&!muted?'♫ Mute':'♫ Play');button.setAttribute('aria-label',button.textContent+' Awakening soundtrack')}
+ function label(msg){button.textContent=msg||(active&&!muted?'♫ Mute':muted?'♫ Unmute':'♫ Sound');button.setAttribute('aria-label',button.textContent+' Awakening soundtrack')}
  function remember(){seen=true;try{sessionStorage.setItem('gro-awakening-heard','1')}catch{}}
  function start(){
  if(starting||active||muted)return;
  starting=true;label('♫ Loading…');
  const track=seen?loop:intro;track.volume=0.75;track.muted=false;
- track.play().then(()=>{active=true;label()}).catch(()=>{label('♫ Tap to retry')}).finally(()=>{starting=false});
+ track.play().then(()=>{active=true;label()}).catch(()=>{label('♫ Sound')}).finally(()=>{starting=false});
  }
  function transition(){
  if(fading||seen)return;fading=true;loop.volume=0;loop.muted=muted;
@@ -49,7 +49,9 @@
  intro.addEventListener('ended',()=>{if(!fading&&!seen)transition()});
  for(const track of [intro,loop])track.addEventListener('error',()=>{active=false;starting=false;label('♫ Audio unavailable')});
  button.addEventListener('click',()=>{if(active){muted=!muted;intro.muted=loop.muted=muted;label()}else{muted=false;start()}try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}});
- document.addEventListener('click',e=>{if(e.target!==button&&!muted&&!active)start()});
+ function unlock(e){if(e.target!==button&&!muted&&!active)start()}
+ for(const event of ['click','pointerup','touchend','keydown'])document.addEventListener(event,unlock,{capture:true,passive:true});
+ window.addEventListener('pageshow',()=>{if(!muted&&!active)start()});
  label();if(!muted)start();
 })();
 </script>
