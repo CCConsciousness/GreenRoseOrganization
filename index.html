@@ -30,13 +30,13 @@
  button.style.cssText='position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:10000;background:#10271f;color:#e5ce92;border:1px solid #bfa76c;border-radius:24px;padding:10px 14px;cursor:pointer;font:inherit';
  document.body.append(button);
  const intro=new Audio('./green-rose-awakening-intro.mp3'),loop=new Audio('./green-rose-awakening-loop.mp3');
- intro.preload='metadata';loop.preload='metadata';loop.loop=true;intro.volume=0.75;loop.volume=0;
+ intro.preload='auto';loop.preload='auto';loop.loop=true;intro.volume=0.75;loop.volume=0;
  let seen=false,muted=false,active=false,starting=false,fading=false;
  try{seen=sessionStorage.getItem('gro-awakening-heard')==='1';muted=localStorage.getItem('gro-awakening-muted')==='1'}catch{}
  function label(msg){button.textContent=msg||(active&&!muted?'♫ Mute':muted?'♫ Unmute':'♫ Sound');button.setAttribute('aria-label',button.textContent+' Awakening soundtrack')}
  function remember(){seen=true;try{sessionStorage.setItem('gro-awakening-heard','1')}catch{}}
- function start(){
- if(starting||active||muted)return;
+ function start(gesture=false){
+ if((starting&&!gesture)||active||muted)return;
  starting=true;label('♫ Loading…');
  const track=seen?loop:intro;track.volume=0.75;track.muted=false;
  track.play().then(()=>{active=true;label()}).catch(()=>{label('♫ Sound')}).finally(()=>{starting=false});
@@ -48,9 +48,9 @@
  intro.addEventListener('timeupdate',()=>{if(Number.isFinite(intro.duration)&&intro.duration-intro.currentTime<=4)transition()});
  intro.addEventListener('ended',()=>{if(!fading&&!seen)transition()});
  for(const track of [intro,loop])track.addEventListener('error',()=>{active=false;starting=false;label('♫ Audio unavailable')});
- button.addEventListener('click',()=>{if(active){muted=!muted;intro.muted=loop.muted=muted;label()}else{muted=false;start()}try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}});
- function unlock(e){if(e.target!==button&&!muted&&!active)start()}
- for(const event of ['click','pointerup','touchend','keydown'])document.addEventListener(event,unlock,{capture:true,passive:true});
+ button.addEventListener('click',()=>{if(active){muted=!muted;intro.muted=loop.muted=muted;label()}else{muted=false;start(true)}try{localStorage.setItem('gro-awakening-muted',muted?'1':'0')}catch{}});
+ function unlock(e){if(e.isTrusted&&e.target!==button&&!muted&&!active)start(true)}
+ for(const event of ['click','pointerdown','pointerup','touchend','keydown','submit'])document.addEventListener(event,unlock,{capture:true,passive:true});
  window.addEventListener('pageshow',()=>{if(!muted&&!active)start()});
  label();if(!muted)start();
 })();
